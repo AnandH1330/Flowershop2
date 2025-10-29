@@ -1,64 +1,62 @@
 import React from "react";
 
 const Hero = () => {
-   return (
-      <div className="relative -mt-1 bg-white lg:w-full h-full">
-         <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8">
+  return (
+    <section className="relative bg-white">
+      <div className="mt-10 mb-10 mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-8 lg:px-8">
+        {/* Image Left */}
+        <div className="relative lg:col-span-5 xl:col-span-6 px-4 lg:px-0 mt-6 lg:mt-0 flex justify-center lg:justify-start">
+          <img
+            className="rounded-3xl shadow-2xl w-full max-w-md sm:max-w-lg lg:max-w-full h-[350px] sm:h-[450px] lg:h-[500px] xl:h-[520px] object-cover"
+            src="https://i.pinimg.com/1200x/1a/2e/ac/1a2eac7746351cafe5dd5ce40ada0371.jpg"
+            alt="Flower garland"
+          />
+        </div>
 
-            {/* 👉 Image First (Left Side on Large Screens) */}
-            <div className="relative px-2 lg:col-span-5 xl:col-span-6 lg:mb-9">
-               <img
-                  className="aspect-[3/2] bg-gray-50 object-cover lg:aspect-[4/3] lg:h-[530px] xl:aspect-[1/1] lg:mt-9 rounded-3xl shadow-2xl"
-                  src="https://i.pinimg.com/1200x/1a/2e/ac/1a2eac7746351cafe5dd5ce40ada0371.jpg" // 🌸 Replace with your preferred flower garland image
-                  alt="Beautiful flower garland"
-                  style={{ width: "100%", height: "88%" }}
-               />
-            </div>
+        {/* Text Right */}
+        <div className="flex flex-col justify-center px-4 py-8 sm:py-12 md:py-16 lg:col-span-7 lg:py-24 xl:col-span-6 text-center lg:text-left">
+          {/* Badge */}
+          <div className="inline-flex items-center justify-center lg:justify-start space-x-2 bg-gray-100 rounded-full px-3 py-1">
+            <span className="font-mono text-sm font-medium bg-white px-2 rounded-full">
+              Fresh Blooms
+            </span>
+            <span className="font-mono text-sm font-medium text-gray-700">
+              Adorn Your Moments &rarr;
+            </span>
+          </div>
 
-            {/* 👉 Text Second (Right Side on Large Screens) */}
-            <div className="flex flex-col justify-center px-4 py-12 md:py-16 lg:col-span-7 lg:gap-x-6 lg:px-6 lg:py-24 xl:col-span-6">
-               <div className="flex items-center p-1 space-x-2 bg-gray-100 rounded-full max-w-max">
-                  <div className="bg-white rounded-full ">
-                     <p className=" font-mono text-sm font-medium">Fresh Blooms</p>
-                  </div>
-                  <p className=" font-mono text-sm font-medium">
-                     Adorn Your Moments &rarr;
-                  </p>
-               </div>
-               <h1 className="mt-8 text-3xl font-normal tracking-tight text-black md:text-4xl lg:text-5xl">
-                  Grace it. Gift it. Adore it.
-                  <div className="font-serif text-4xl font-bold text-yellow md:text-6xl text-pink-400">
-                     {""}
-                     Floral Garlands
-                  </div>
-               </h1>
-               <p className="mt-8 font-mono text-lg text-gray-700">
-                  "Celebrate life's beautiful moments with handcrafted{" "}
-                  <span className="font-semibold text-yellow">flower garlands</span> – perfect for weddings, festivals, and decor!"
-               </p>
-               <form action="" className="flex items-start mt-8 space-x-2">
-                  <div>
-                     <input
-                        className="flex w-full px-3 py-2 text-sm bg-transparent border rounded-md border-black/30 placeholder:text-gray-600 focus:outline-none focus:ring-1 focus:ring-black/30 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
-                        type="search"
-                        placeholder="Search garlands"
-                        id="search"></input>
-                     <p className="mt-2 text-sm text-gray-500">
-                        Find garlands for every occasion
-                     </p>
-                  </div>
-                  <div>
-                     <button
-                        type="button"
-                        className="rounded-md bg-yellow px-3 py-2.5 text-sm font-semibold hover:text-white text-black shadow-sm hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
-                        Search
-                     </button>
-                  </div>
-               </form>
-            </div>
-         </div>
+          {/* Heading */}
+          <h1 className="mt-6 sm:mt-8 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-black">
+            Grace it. Gift it. Adore it.
+            <span className="block font-serif text-pink-400 mt-2">
+              Floral Garlands
+            </span>
+          </h1>
+
+          {/* Paragraph */}
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg text-gray-700">
+            Celebrate life's beautiful moments with handcrafted{" "}
+            <span className="font-semibold text-yellow-400">flower garlands</span> – perfect for weddings, festivals, and decor!
+          </p>
+
+          {/* Search Form */}
+          <form className="flex flex-col sm:flex-row items-center sm:items-stretch mt-6 sm:mt-8 gap-3 sm:gap-4 justify-center lg:justify-start">
+            <input
+              type="search"
+              placeholder="Search garlands"
+              className="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-yellow-300 focus:outline-none"
+            />
+            <button
+              type="button"
+              className="bg-gradient-to-r from-pink-500 to-yellow-400 text-white px-6 py-2 rounded-full font-semibold shadow-lg hover:scale-105 transition-transform duration-300"
+            >
+              Search
+            </button>
+          </form>
+        </div>
       </div>
-   );
+    </section>
+  );
 };
 
 export default Hero;

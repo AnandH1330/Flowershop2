@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const SignIn = () => {
   return (
@@ -14,12 +15,12 @@ const SignIn = () => {
             </h2>
             <p className="mt-2 text-sm text-gray-600">
               Don&apos;t have an account?{" "}
-              <a
-                href="#"
+              <Link
+                to="/register"
                 className="font-semibold text-black hover:underline"
               >
                 Create a free account
-              </a>
+              </Link>
             </p>
 
             <form action="#" method="POST" className="mt-8 space-y-5">

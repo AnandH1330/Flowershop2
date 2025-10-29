@@ -7,7 +7,6 @@ const Navbar = () => {
   const { cartItems } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [isPetalsOpen, setIsPetalsOpen] = useState(false);
-  const [isMobilePetalsOpen, setIsMobilePetalsOpen] = useState(false);
   const dropdownRef = useRef();
   const location = useLocation();
 
@@ -24,34 +23,30 @@ const Navbar = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Close dropdowns on route change
+  // Close menus on route change
   useEffect(() => {
     setIsPetalsOpen(false);
-    setIsMobilePetalsOpen(false);
     setIsOpen(false);
   }, [location]);
 
   return (
-    <nav className="bg-white/90 backdrop-blur-md px-7 py-4 shadow-md sticky top-0 z-50 transition-all duration-300">
+    <nav className="bg-white/90 backdrop-blur-md px-5 py-3 md:px-8 md:py-4 shadow-md sticky top-0 z-50 transition-all duration-300">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
+
         {/* Logo */}
-        <Link to="/">
-          <div className="inline-flex items-center space-x-2">
-            <div className="flex flex-col justify-between my-1 lg:flex-row">
-              <div>
-                <span className="text-xl font-thin lg:text-3xl">
-                  {new Date().toUTCString().slice(0, 16)}
-                </span>
-                <div className="font-bold">
-                  Flower <span className="text-pink-800">Shop</span>
-                </div>
-              </div>
+        <Link to="/" className="flex items-center gap-2">
+          <div>
+            <span className="text-lg md:text-xl lg:text-3xl font-thin">
+              {new Date().toUTCString().slice(0, 16)}
+            </span>
+            <div className="font-bold">
+              Flower <span className="text-pink-800">Shop</span>
             </div>
           </div>
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden lg:flex space-x-6 text-sm md:text-base items-center">
+        {/* Desktop & Tablet Links */}
+        <div className="hidden md:flex md:items-center md:space-x-4 lg:space-x-6 text-sm md:text-base">
           <NavItem to="/" label="Home" />
           <NavItem to="/decoration" label="Decoration" />
 
@@ -59,9 +54,7 @@ const Navbar = () => {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsPetalsOpen(!isPetalsOpen)}
-              className="flex items-center gap-1 text-pink-600 font-semibold px-3 py-2 rounded-xl hover:bg-pink-100 transition duration-200"
-              aria-haspopup="true"
-              aria-expanded={isPetalsOpen}
+              className="flex items-center gap-1 text-pink-600 font-semibold px-3 py-2 rounded-lg hover:bg-pink-100 transition duration-200"
             >
               Petals
               <FaChevronDown
@@ -71,7 +64,7 @@ const Navbar = () => {
             </button>
 
             {isPetalsOpen && (
-              <div className="absolute left-0 top-full mt-2 flex flex-col bg-white border border-gray-200 shadow-xl rounded-md w-56 z-50 animate-fadeIn">
+              <div className="absolute left-0 top-full mt-2 flex flex-col bg-white border border-gray-200 shadow-lg rounded-md w-52 z-50 animate-fadeIn">
                 <DropdownItem to="/Petals/rosepetal" label="Rose Petal" onClick={() => setIsPetalsOpen(false)} />
                 <DropdownItem to="/Petals/pinwheelflower" label="Pinwheel Flower" onClick={() => setIsPetalsOpen(false)} />
                 <DropdownItem to="/Petals/lotus" label="Lotus" onClick={() => setIsPetalsOpen(false)} />
@@ -104,7 +97,8 @@ const Navbar = () => {
             )}
           </Link>
 
-          <div className="lg:hidden">
+          {/* Mobile Hamburger */}
+          <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-pink-600 focus:outline-none"
@@ -117,30 +111,21 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden mt-4 space-y-2 text-left border-t pt-4 bg-white rounded-b-xl shadow-inner animate-slideDown">
+        <div className="md:hidden mt-4 space-y-2 text-left border-t pt-4 bg-white rounded-b-xl shadow-inner animate-slideDown">
           <MobileNavItem to="/" label="Home" setIsOpen={setIsOpen} />
           <MobileNavItem to="/decoration" label="Decoration" setIsOpen={setIsOpen} />
 
           {/* Petals Dropdown */}
-          <div className="text-pink-600 font-semibold">
-            <button
-              onClick={() => setIsMobilePetalsOpen(!isMobilePetalsOpen)}
-              className="w-full text-left py-2 px-4 hover:bg-pink-100 flex justify-between items-center"
-              aria-haspopup="true"
-              aria-expanded={isMobilePetalsOpen}
-            >
-              Petals <span>{isMobilePetalsOpen ? '▲' : '▼'}</span>
-            </button>
-
-            {isMobilePetalsOpen && (
-              <div className="ml-4">
-                <MobileNavItem to="/Petals/rosepetal" label="Rose Petal" setIsOpen={setIsOpen} setIsDropdownOpen={setIsMobilePetalsOpen} />
-                <MobileNavItem to="/Petals/pinwheel" label="N" setIsOpen={setIsOpen} setIsDropdownOpen={setIsMobilePetalsOpen} />
-                <MobileNavItem to="/Petals/lotus" label="Lotus" setIsOpen={setIsOpen} setIsDropdownOpen={setIsMobilePetalsOpen} />
-                <MobileNavItem to="/Petals/sammangi" label="Sammangi" setIsOpen={setIsOpen} setIsDropdownOpen={setIsMobilePetalsOpen} />
-              </div>
-            )}
-          </div>
+          <MobileDropdown
+            label="Petals"
+            items={[
+              { to: '/Petals/rosepetal', label: 'Rose Petal' },
+              { to: '/Petals/pinwheelflower', label: 'Pinwheel Flower' },
+              { to: '/Petals/lotus', label: 'Lotus' },
+              { to: '/Petals/sammangi', label: 'Sammangi' },
+            ]}
+            setIsOpen={setIsOpen}
+          />
 
           <MobileNavItem to="/Money" label="Money Arts" setIsOpen={setIsOpen} />
           <MobileNavItem to="/Dryfoodmala" label="Dry Fruits Arts" setIsOpen={setIsOpen} />
@@ -162,36 +147,63 @@ const Navbar = () => {
 
 export default Navbar;
 
-// Helper Components
+// Desktop Nav Item
 const NavItem = ({ to, label }) => (
   <Link
     to={to}
-    className="text-pink-600 font-semibold px-3 py-2 rounded-lg hover:bg-pink-100 hover:text-pink-800 transition duration-200"
+    className="text-pink-600 font-semibold px-3 py-2 rounded-lg hover:bg-pink-100 hover:text-pink-700 transition duration-200"
   >
     {label}
   </Link>
 );
 
+// Dropdown Item
 const DropdownItem = ({ to, label, onClick }) => (
   <Link
     to={to}
     onClick={onClick}
     className="px-4 py-2 text-sm text-gray-700 hover:bg-pink-50 hover:text-pink-700 transition"
-    role="menuitem"
   >
     {label}
   </Link>
 );
 
-const MobileNavItem = ({ to, label, setIsOpen, setIsDropdownOpen }) => (
+// Mobile Nav Item
+const MobileNavItem = ({ to, label, setIsOpen }) => (
   <Link
     to={to}
-    onClick={() => {
-      setIsOpen(false);
-      if (setIsDropdownOpen) setIsDropdownOpen(false);
-    }}
+    onClick={() => setIsOpen(false)}
     className="block text-pink-600 font-semibold py-2 px-4 hover:bg-pink-100"
   >
     {label}
   </Link>
 );
+
+// Mobile Dropdown
+const MobileDropdown = ({ label, items, setIsOpen }) => {
+  const [isOpen, setDropdownOpen] = useState(false);
+
+  return (
+    <div className="text-pink-600 font-semibold">
+      <button
+        onClick={() => setDropdownOpen(!isOpen)}
+        className="w-full text-left py-2 px-4 hover:bg-pink-100 flex justify-between items-center"
+      >
+        {label} <span>{isOpen ? '▲' : '▼'}</span>
+      </button>
+
+      {isOpen && (
+        <div className="ml-4">
+          {items.map((item) => (
+            <MobileNavItem
+              key={item.to}
+              to={item.to}
+              label={item.label}
+              setIsOpen={setIsOpen}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
